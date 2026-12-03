@@ -46,3 +46,9 @@ h1{font-weight:800}.portrait-stage{position:relative;isolation:isolate;padding:1
 
 /* Section order and unobstructed portrait caption. */
 .portrait-label{position:static;display:table;max-width:100%;margin:26px auto 0;transform:none;font-size:10px;text-align:center}.portrait-stage:before{bottom:66px}.portrait-stage{padding-bottom:8px}nav{gap:23px}.education-certifications{margin-top:55px;scroll-margin-top:100px}.education-certifications .section-head h3{font-size:32px;margin:0}#education>.education-card:first-of-type{margin-top:0}#personal .personal-heading{margin-top:0}#personal .personal-heading h2{font-size:36px}#certifications .cert-grid{padding:30px 20px}@media(max-width:800px){nav{gap:15px;font-size:12px}}@media(max-width:600px){nav{gap:20px;font-size:13px}.portrait-label{margin-top:24px;font-size:9px}#personal .personal-heading h2{font-size:32px}#certifications .cert-grid{padding:20px 8px}}
+
+/* Place the tag well above the name, on the upper chest of the portrait. */
+.portrait-stage .portrait-label{position:absolute;top:auto;bottom:155px;left:-12px;right:auto;margin:0;display:block;transform:rotate(-6deg);font-size:10px;z-index:2;max-width:calc(100% - 24px)}
+.portrait-stage:before{bottom:10px}
+.profile.has-photo .profile-bottom strong{font-size:20px;line-height:1.3;display:block}
+@media(max-width:600px){.portrait-stage .portrait-label{bottom:150px;left:-6px;font-size:9px}.profile.has-photo .profile-bottom strong{font-size:18px}}
