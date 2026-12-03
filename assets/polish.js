@@ -33,7 +33,7 @@
           }, { once: true });
         });
       }, { threshold: 0.08 });
-      document.querySelectorAll('.section-head,.about-copy,.focus>div,.badge-image-link,.project,.early-title,.early-card,.education-card,.personal-heading,.personal-card,.language-card,.contact').forEach((el,i) => {
+      document.querySelectorAll('.section-head,.about-copy,.focus>div,.badge-image-link,.project,.early-title,.early-card,.stack-card,.education-card,.personal-heading,.personal-card,.language-card,.contact').forEach((el,i) => {
         el.style.setProperty('--reveal-delay', `${(i % 3) * 65}ms`);
         el.classList.add('reveal-ready');
         observer.observe(el);
