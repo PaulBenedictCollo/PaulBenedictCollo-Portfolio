@@ -17,7 +17,7 @@
   window.addEventListener('load', updateScroll);
   updateScroll();
   if (!reducedMotion.matches) {
-    document.querySelectorAll('.hero .eyebrow,.hero h1,.hero .intro,.hero .actions,.profile').forEach((el,i) => {
+    document.querySelectorAll('.hero .eyebrow,.hero h1,.hero .intro,.hero .actions,.portrait-stage').forEach((el,i) => {
       el.style.setProperty('--entrance-delay', `${i * 100}ms`);
       el.classList.add('hero-enter');
       el.addEventListener('animationend', () => el.classList.remove('hero-enter'), { once: true });
@@ -33,7 +33,7 @@
           }, { once: true });
         });
       }, { threshold: 0.08 });
-      document.querySelectorAll('.section-head,.about-copy,.focus>div,.badge-image-link,.project,.early-title,.early-card,.contact').forEach((el,i) => {
+      document.querySelectorAll('.section-head,.about-copy,.focus>div,.badge-image-link,.project,.early-title,.early-card,.education-card,.personal-heading,.personal-card,.language-card,.contact').forEach((el,i) => {
         el.style.setProperty('--reveal-delay', `${(i % 3) * 65}ms`);
         el.classList.add('reveal-ready');
         observer.observe(el);
