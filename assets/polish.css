@@ -1,0 +1,30 @@
+/* Motion layer: preserves the original palette, copy, photo, and layout. */
+::selection{background:#254edb;color:white}
+body{overflow-x:clip}
+.scroll-progress{position:fixed;inset:0 0 auto;height:3px;background:var(--blue);transform:scaleX(0);transform-origin:left;z-index:20;pointer-events:none}
+header{transition:box-shadow .3s,background .3s}header.scrolled{box-shadow:0 8px 35px #2028230a;background:#f5f3eeeb}
+nav a{position:relative;padding:8px 0}nav a:after{content:'';position:absolute;left:0;bottom:1px;width:100%;height:1px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .25s}nav a:hover:after,nav a[aria-current]:after{transform:scaleX(1)}
+.hero{position:relative;isolation:isolate}.hero:before{content:'';position:absolute;z-index:-1;width:440px;height:440px;max-width:90vw;right:7%;top:5%;border-radius:50%;background:radial-gradient(circle,#254edb12,transparent 68%);pointer-events:none;animation:ambient 12s ease-in-out 2}
+.hero h1 em{position:relative;display:inline-block}.hero h1 em:after{content:'';position:absolute;bottom:-9px;left:1%;width:96%;height:3px;background:linear-gradient(90deg,var(--blue),#254edb00);transform-origin:left;animation:underline-in 1s .5s both}
+.hero .eyebrow .dot{box-shadow:0 0 0 5px #254edb0c;animation:beacon 2s 3}
+.profile{transition:box-shadow .4s,transform .5s cubic-bezier(.2,.7,.2,1);will-change:auto}.profile:hover{box-shadow:18px 22px 0 #e1e4dc;transform:translateY(-4px)}
+.btn{transition:transform .22s,box-shadow .22s,background .22s,border-color .22s,color .22s}.btn:hover{transform:translateY(-3px);box-shadow:0 9px 20px #254edb18}.btn span{transition:transform .22s}.btn:hover span{transform:translate(2px,-2px)}.text-btn{transition:color .2s,border-color .2s}.text-btn:hover{color:var(--blue);border-color:var(--blue)}
+.focus>div,.early-card,.project,.credential-card{transition:box-shadow .3s,border-color .3s,transform .3s;position:relative}.focus>div:hover,.early-card:hover{transform:translateY(-5px);border-color:#254edb70;box-shadow:0 14px 35px #20282308}.project:hover{border-color:#a9b8a0;box-shadow:0 18px 40px #20282308}.coffee{transition:transform .65s cubic-bezier(.2,.7,.2,1)}.project:hover .coffee{transform:rotate(-3deg) translateY(-5px)}.etier-word{transition:letter-spacing .6s}.project:hover .etier-word{letter-spacing:-2px}
+.cert-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0}.credential-card{display:flex;flex-direction:column;align-items:flex-start;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;isolation:isolate;min-height:240px}.credential-card:before{content:'';position:absolute;z-index:-1;inset:0;background:radial-gradient(260px circle at var(--pointer-x,50%) var(--pointer-y,50%),#254edb0d,transparent 80%);opacity:0;transition:opacity .3s}.credential-card:hover:before{opacity:1}.credential-card:hover{transform:translateY(-6px);border-color:#254edb65;box-shadow:0 16px 35px #254edb09}.credential-top{display:flex;justify-content:space-between;width:100%;font:10px monospace;letter-spacing:1.5px;color:var(--muted)}.credential-mark{color:var(--blue);font-size:48px;line-height:1;margin:27px 0 8px}.credential-card img{width:75px;height:75px;object-fit:contain;margin-top:18px}.credential-card h3{font-size:21px;margin:12px 0}.credential-action{font-size:12px;color:var(--muted);margin-top:auto}.credential-action:after{content:' ↗';display:inline-block;margin-left:5px;transition:transform .25s}.credential-card:hover .credential-action:after{transform:translate(3px,-3px)}
+.reveal-ready{opacity:0;transform:translateY(22px);transition:opacity .7s ease var(--reveal-delay,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms)}.reveal-ready.is-visible{opacity:1;transform:none}
+.hero-enter{animation:entrance .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--entrance-delay,0ms)}
+dialog[open]{animation:entrance .25s ease both}
+@keyframes entrance{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}@keyframes underline-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes ambient{50%{transform:translate(-35px,25px) scale(1.12)}}@keyframes beacon{50%{box-shadow:0 0 0 9px #254edb00}}
+@media(max-width:800px){.cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.credential-card{padding:18px;min-height:210px}.credential-card h3{font-size:18px}.credential-top{font-size:9px;letter-spacing:.5px}.cert-grid{gap:12px}}
+@media(hover:none){.profile:hover,.btn:hover,.credential-card:hover,.early-card:hover,.focus>div:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal-ready{opacity:1;transform:none}.profile:hover,.btn:hover,.credential-card:hover,.early-card:hover,.focus>div:hover{transform:none}.scroll-progress{display:none}}
+
+/* Official badge artwork only, in the supplied credential order. */
+.cert-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 20px;padding:16px 0 28px}
+.badge-image-link{display:flex;align-items:center;justify-content:center;padding:10px;border-radius:12px;min-width:0;transition:transform .28s ease,filter .28s ease}
+.badge-image-link img{display:block;width:100%;max-width:180px;height:180px;object-fit:contain;filter:drop-shadow(0 4px 5px #2028230d)}
+.badge-image-link:hover{transform:translateY(-7px);filter:drop-shadow(0 10px 9px #20282316)}
+.badge-image-link:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
+@media(max-width:800px){.cert-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px}}
+@media(max-width:480px){.cert-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.badge-image-link img{height:150px}}
+@media(hover:none),(prefers-reduced-motion:reduce){.badge-image-link:hover{transform:none}}
