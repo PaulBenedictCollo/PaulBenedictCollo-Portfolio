@@ -80,3 +80,16 @@ footer{padding-bottom:70px}
 
 /* Quiet separators replace repeated decorative stars in the scrolling ribbons. */
 .marquee .ribbon-divider{display:inline-block;flex:0 0 22px;width:22px;height:1px;background:currentColor;opacity:.5;font-size:0;align-self:center}.section-ribbon .ribbon-divider{flex-basis:16px;width:16px}@media(max-width:700px){.marquee .ribbon-divider{flex-basis:14px;width:14px}}
+
+/* Prioritize the four featured credentials; additional credentials are opt-in. */
+.featured-cert-grid{gap:18px;margin-top:12px}
+.featured-credential{background:#e3e8da;border:1px solid #c3ceb9;border-top:3px solid #526d55;padding:25px 18px;min-height:155px}
+.featured-credential:first-child{background:#e9e2d2;border-top-color:#9b6442}
+.featured-credential h4{font-size:17px;line-height:1.4}
+.featured-credential .credential-issuer{font-size:10px}
+.more-certifications{margin-top:28px}
+.cert-toggle{color:var(--ink);background:transparent;gap:22px}
+.cert-toggle span{font-size:18px}
+#additional-certifications{margin-top:32px}
+.additional-cert-heading{font:11px/1.5 monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
+@media(max-width:700px){.featured-cert-grid{gap:14px}.featured-credential{padding:20px 12px;min-height:140px}.featured-credential h4{font-size:15px}.cert-toggle{width:100%}}
