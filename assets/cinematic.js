@@ -2,7 +2,7 @@
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const root=document.documentElement,buttons=[...document.querySelectorAll('.motion-toggle')];
  let paused=reduced.matches;
- const apply=()=>{root.classList.toggle('motion-paused',paused);buttons.forEach(button=>{button.setAttribute('aria-pressed',String(paused));button.textContent=paused?'Resume motion ▷':'Pause motion Ⅱ';});};
+ const apply=()=>{root.classList.toggle('motion-paused',paused);buttons.forEach(button=>{button.setAttribute('aria-pressed',String(paused));button.textContent=paused?'Resume motion ':'Pause motion ';const icon=document.createElement('span');icon.className='vector-icon '+(paused?'icon-play':'icon-pause');icon.setAttribute('aria-hidden','true');button.append(icon);});};
  apply();buttons.forEach(button=>button.addEventListener('click',()=>{paused=!paused;apply();}));reduced.addEventListener('change',e=>{paused=e.matches;apply();});
  const progress=document.querySelector('.scroll-progress');let frame=false;
  const update=()=>{const d=root.scrollHeight-innerHeight;progress.style.transform=`scaleX(${d>0?scrollY/d:0})`;frame=false;};
